@@ -1,0 +1,12 @@
+/* Daily matching answer challenge: pair gives a shared Pet XP/energy reward. */
+(function(){
+  const oldSaveAnswer=window.saveAnswer;
+  const oldGo=window.go;
+  let challengeLoaded=false;
+  function pairId(){return localStorage.getItem('duooraPairId')||''}
+  async function loadDaily(){const id=pairId();if(!id||!window.DUOORA_API)return;try{const data=await window.DUOORA_API('/api/challenge/today?pairId='+encodeURIComponent(id));const q=document.getElementById('questionText'),status=document.querySelector('#question .sub');if(q)q.textContent=data.question;if(status)status.textContent=data.partnerAnswered?(data.matched?'Javoblaringiz mos keldi! Mukofot olindi 💗':'Juftingiz javob berdi. Javoblar mos kelmadi.'):(data.answered?'Juftingiz javobini kuting 💞':'Ikkalangiz bir xil javob berib, jonivoringizga energiya oling ✨');if(data.answered){const input=document.getElementById('answer');if(input)input.value=data.ownAnswer||'';}}catch(e){console.warn('Daily challenge unavailable',e.message)}}
+  window.DUOORA_CHALLENGE_REFRESH=loadDaily;
+  window.saveAnswer=async function(){const input=document.getElementById('answer'),answer=input?.value?.trim();if(!answer)return toast('Javob yozing');const id=pairId();if(id&&window.DUOORA_API){try{const result=await window.DUOORA_API('/api/challenge/answer',{method:'POST',body:JSON.stringify({pairId:id,answer})});if(input)input.value='';const saved=JSON.parse(localStorage.answers||'[]');saved.push({q:result.question,a:answer,day:result.day});localStorage.answers=JSON.stringify(saved);const status=document.querySelector('#question .sub');if(status)status.textContent=result.reward?'Javoblaringiz mos! Jonivor +20 XP va +10 energiya oldi 🎉':result.partnerAnswered?(result.matched?'Mukofot olindi ❤️':'Javoblaringiz mos kelmadi. Ertaga yangi savol!'):'Javob saqlandi. Juftingiz javobini kuting 💞';if(result.reward&&result.reward.pet){const pet=result.reward.pet;localStorage.petxp=pet.xp;localStorage.petlevel=pet.level;localStorage.petenergy=pet.energy;if(typeof updatePet==='function')updatePet();if(typeof petCelebration==='function')petCelebration();}if(window.DUOORA_SYNC)window.DUOORA_SYNC.sync('answers');return;}catch(e){toast('Serverga ulanmadi. Demo rejimda saqlanadi.')}}if(typeof oldSaveAnswer==='function')oldSaveAnswer();}
+  window.go=function(id){oldGo(id);if(id==='question'){challengeLoaded=false;loadDaily();}};
+  document.addEventListener('DOMContentLoaded',()=>{if(pairId())loadDaily();});
+})();

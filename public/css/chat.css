@@ -1,0 +1,12 @@
+/* DUOORA chat improvements */
+#chat.screen.active{display:flex;flex-direction:column;height:100dvh;min-height:100dvh;padding-bottom:90px;overflow:hidden}
+#chat .chathead{flex:0 0 auto;position:sticky;top:0;z-index:3;background:linear-gradient(180,#170e24f5,#170e24e8);backdrop-filter:blur(16px);padding-top:6px}
+#chat .chatmessages{flex:1;min-height:160px;height:auto;max-height:none;overscroll-behavior:contain;padding:16px 4px 20px}
+#chat .composer{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);width:min(448px,calc(100% - 24px));z-index:5;box-shadow:0 8px 28px #05030a77}
+#chat .bubble{animation:chatBubbleIn .25s ease both;box-shadow:0 4px 18px #0002}
+#chat .bubble.mine{border-bottom-right-radius:6px}#chat .bubble:not(.mine){border-bottom-left-radius:6px}
+#chat .meta .read{color:#ffd0ec;font-weight:800;letter-spacing:-2px}
+#chat .typing{color:var(--pink);font-size:12px;min-height:18px;padding:2px 4px}
+#chat .chatmessages .bubble img{max-width:100%;border-radius:12px}
+@keyframes chatBubbleIn{from{opacity:0;transform:translateY(7px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-height:680px){#chat .chatmessages{padding-top:8px}#chat .composer{bottom:78px}}

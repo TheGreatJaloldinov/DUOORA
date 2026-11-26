@@ -1,0 +1,41 @@
+/* DUOORA romantic ambience and interaction polish */
+:root{--romance-ease:cubic-bezier(.22,.8,.2,1)}
+body{background-attachment:fixed;animation:bgBreath 18s ease-in-out infinite alternate}
+.app{isolation:isolate}
+.app:before{z-index:0;animation:starDrift 24s ease-in-out infinite alternate;opacity:.62}
+.screen,.nav,.toast,.modal{z-index:1}
+.screen.active{animation:screenBloom .55s var(--romance-ease)}
+@keyframes screenBloom{0%{opacity:0;transform:translateY(12px) scale(.992);filter:blur(2px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes bgBreath{0%{background-position:0 0,0 0}100%{background-position:20px -18px,0 0}}
+@keyframes starDrift{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(0,-12px,0)}}
+.ambient{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}.ambient:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 35%,#d44c9c12,transparent 40%),radial-gradient(ellipse at 80% 65%,#8d50c512,transparent 42%);animation:ambientBloom 12s ease-in-out infinite alternate}@keyframes ambientBloom{0%{opacity:.35;transform:scale(.98)}100%{opacity:1;transform:scale(1.03)}}
+.ambient-star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff7ff;box-shadow:0 0 8px 2px #eab8ff77;animation:twinkle var(--dur,3s) ease-in-out var(--delay,0s) infinite alternate}
+.ambient-heart{position:absolute;color:#f876bd88;font-size:var(--size,14px);animation:floatHeart var(--dur,10s) ease-in-out var(--delay,0s) infinite;filter:drop-shadow(0 0 8px #f45ca744)}
+@keyframes twinkle{0%{opacity:.15;transform:scale(.65)}100%{opacity:1;transform:scale(1.5)}}
+@keyframes floatHeart{0%{transform:translateY(25px) rotate(-12deg);opacity:0}12%{opacity:.7}85%{opacity:.35}100%{transform:translateY(-130px) rotate(12deg);opacity:0}}
+.btn,.tile,.listitem,.back,.tab,.send{transition:transform .22s var(--romance-ease),filter .22s,box-shadow .22s}
+.btn:active,.tile:active,.listitem:active,.back:active,.tab:active,.send:active{transform:scale(.97);filter:brightness(1.16)}
+.btn:hover,.tile:hover{box-shadow:0 0 20px #f45ca733;filter:brightness(1.06)}
+.panel,.tile,.listitem{backdrop-filter:blur(7px)}
+.brand{font-family:'Cormorant Garamond','Playfair Display',serif;letter-spacing:1.3px}
+.title,.section h3{font-family:'Cormorant Garamond','Playfair Display',serif;letter-spacing:.2px}
+.hero{animation:heroSlowZoom 18s ease-in-out infinite alternate}
+@keyframes heroSlowZoom{0%{background-size:cover;filter:saturate(.9)}100%{background-size:110%;filter:saturate(1.18)}}
+.heartbeat{animation:pulse 1.15s ease-in-out infinite,heartbeatGlow 2.8s ease-in-out infinite}
+@keyframes heartbeatGlow{0%,100%{filter:drop-shadow(0 0 12px #ff58ae)}50%{filter:drop-shadow(0 0 28px #ff58ae)}}
+.pet{animation:petFloat 3.4s ease-in-out infinite;transform-origin:50% 80%;position:relative;display:inline-block}.pet:after{content:"✦";position:absolute;font-size:24px;color:#ffd2f0;right:-14px;top:8px;animation:petSparkle 2.2s ease-in-out infinite}.pet-stage{background:radial-gradient(circle at 50% 25%,#f57ec733,transparent 45%),linear-gradient(145deg,#362049,#20132f);border:1px solid #704887;border-radius:24px;box-shadow:inset 0 0 30px #ff8bdc0b,0 12px 35px #0003}.pet-stage .pet{filter:drop-shadow(0 0 24px #f7a1d6)}@keyframes petSparkle{0%,100%{opacity:.2;transform:rotate(0) scale(.6)}50%{opacity:1;transform:rotate(90deg) scale(1.2)}}
+@keyframes petFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.universe{background:radial-gradient(circle at 50% 50%,#ff7edb33,transparent 35%),radial-gradient(circle at 70% 25%,#9e69ff22,transparent 28%),radial-gradient(circle at 50% 45%,#6434a1,#211333 65%,#100b1b);animation:universeBreath 7s ease-in-out infinite alternate}
+@keyframes universeBreath{0%{filter:hue-rotate(-8deg) brightness(.95)}100%{filter:hue-rotate(8deg) brightness(1.13)}}
+.orbit{animation:orbitGlow 8s ease-in-out infinite alternate}
+.planet.one{animation:planetDrift 8s ease-in-out infinite alternate}
+.planet.two{animation:planetDrift 6s ease-in-out infinite alternate-reverse}
+.centerheart{animation:heartGlow 2.3s ease-in-out infinite}
+@keyframes orbitGlow{0%{border-color:#d48bff55;box-shadow:0 0 0 #d48bff00}100%{border-color:#f4b4ffcc;box-shadow:0 0 24px #d48bff33}}
+@keyframes planetDrift{0%{transform:translate(0,0)}100%{transform:translate(12px,-10px)}}
+@keyframes heartGlow{0%,100%{transform:translate(-50%,-50%) scale(.94);text-shadow:0 0 14px #ff63c8}50%{transform:translate(-50%,-50%) scale(1.08);text-shadow:0 0 30px #ff63c8}}
+.bubble{animation:bubbleIn .24s var(--romance-ease)}
+@keyframes bubbleIn{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:none}}
+#chat{padding-top:14px}
+.chatmessages{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
